@@ -2,11 +2,13 @@
 // to /output/entry.txt for the make.fun gate: UTF-8, 1-160
 // characters, the same bytes on every run.
 //
-// The joke is staged as a small domestic scene. The alarm does
-// its job, just in the wrong room: it spends the morning waking
-// the laundry while its owner sleeps through the start of the
-// week. The blame lands on the clock, which is where a Monday
-// excuse wants it, and the socks are the only witnesses.
+// The joke is staged as a small domestic scene with a physical
+// cause: the alarm vibrates off the nightstand into the laundry
+// basket, so it spends the morning warning the socks instead of
+// its owner. Review pass: the first draft ended on an unrelated
+// "opening ceremony" metaphor after its best image; this version
+// escalates from the basket to a workplace consequence and ends
+// on the disciplinary meeting, where the blame lands last.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -14,18 +16,18 @@ import { dirname } from "node:path";
 const OUTPUT_PATH = "/output/entry.txt";
 const CHARACTER_LIMIT = 160;
 
-// Three beats, in the order a person would text them: the alarm
-// fired, it fired somewhere useless, and Monday started without
-// the one person who was supposed to be awake for it.
+// Three beats, in the order a person would text them: how the
+// alarm ended up in the basket, who got the warning instead, and
+// what its owner got at work for sleeping through it.
 const beats = [
-  "My alarm did go off this Monday",
-  "into the laundry basket, where it spent an hour waking my socks",
-  "while I slept through the opening ceremony",
+  "My alarm vibrated off the nightstand into my laundry basket on Monday",
+  "so my socks got forty minutes' notice",
+  "and I got a disciplinary meeting",
 ] as const;
 
 function excuse(): string {
-  const [alarm, laundry, sleeper] = beats;
-  return `${alarm}—${laundry} ${sleeper}.`;
+  const [fall, socks, meeting] = beats;
+  return `${fall}, ${socks} ${meeting}.`;
 }
 
 function problemsWith(line: string): string[] {
@@ -48,6 +50,18 @@ function problemsWith(line: string): string[] {
   // generic "I overslept" would lose the scene that sells it.
   if (!line.includes("laundry basket") || !line.includes("socks")) {
     problems.push("the laundry-basket scene is missing");
+  }
+  // The escalation has to survive assembly in order: the socks
+  // get their notice before the owner gets the meeting, and the
+  // meeting is the last word the judge reads.
+  if (
+    line.indexOf("forty minutes' notice") >
+    line.indexOf("disciplinary meeting")
+  ) {
+    problems.push("the socks must be warned before the meeting lands");
+  }
+  if (!line.endsWith("disciplinary meeting.")) {
+    problems.push("the line must end on the disciplinary meeting");
   }
   return problems;
 }

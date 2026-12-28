@@ -6,9 +6,9 @@
 
 Entry for the [make.fun](https://make.fun) bounty
 ["Monday Ate My Alarm: Your Funniest One-Line Excuse"](https://make.fun/c/u-quiet-sparrow-22-9206-monday-ate-my-alarm-your-2f8b11e0):
-one excuse line for the Monday the alarm went off into the
-laundry basket and spent the morning waking the socks while
-its owner slept through the start of the week.
+one excuse line for the Monday the alarm vibrated off the
+nightstand into the laundry basket, so the socks got forty
+minutes' notice and its owner got a disciplinary meeting.
 
 `main.ts` (Node 22, standard library only) assembles the line
 from its three beats, audits it against the bounty gate
